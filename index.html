@@ -176,7 +176,7 @@ footer .sp{margin-left:auto}
 </nav>
 
 <main id="atas">
-<section id="story" style="height:100svh" aria-label="Cerita sepiring ayam kremes">
+<section id="story" aria-label="Cerita sepiring ayam kremes">
   <div id="stage">
     <div class="watermark" aria-hidden="true">KREMESIA</div>
     <div id="particles" aria-hidden="true"></div>
@@ -288,7 +288,7 @@ footer .sp{margin-left:auto}
     </svg>
     </div>
 
-    <div class="cap" id="cap-hero" style="opacity:1">
+    <div class="cap" id="cap-hero">
       <div class="eyebrow">Kedai Ayam Kremes</div>
       <h1>Renyahnya,<br><i>lapis demi</i><br>lapis.</h1>
       <p>Ayam bumbu kuning di bawah taburan kremesan, ditemani sambal bawang dan nasi pulen. Gulir pelan-pelan, biar setiap lapisnya bercerita.</p>
@@ -298,6 +298,50 @@ footer .sp{margin-left:auto}
     </div>
     <div class="scroll-hint" id="scroll-hint">Gulir<span></span></div>
 
+<!--STORY-UI-->
+    <div class="cap" id="cap-layers">
+      <div class="eyebrow">Di dalam sepiring</div>
+      <h2>Setiap lapis, ada ceritanya.</h2>
+    </div>
+
+    <div id="labels" aria-hidden="true">
+      <div class="lab" data-lab="0"><span class="leader"></span><b>Kremesan<small>renyah, gurih, tidak pelit</small></b></div>
+      <div class="lab" data-lab="1"><span class="leader"></span><b>Ayam bumbu kuning<small>diungkep rempah, digoreng garing</small></b></div>
+      <div class="lab" data-lab="2"><span class="leader"></span><b>Sambal bawang<small>pedasnya nendang, segar</small></b></div>
+      <div class="lab" data-lab="3"><span class="leader"></span><b>Lalapan segar<small>kemangi, timun, tomat</small></b></div>
+      <div class="lab" data-lab="4"><span class="leader"></span><b>Nasi pulen<small>hangat, mengepul</small></b></div>
+    </div>
+
+    <div class="cap" id="cap-close">
+      <div class="eyebrow">Disatukan lagi</div>
+      <h2>Disiram sambal,<br>baru sah.</h2>
+      <p>Lapisannya kembali jadi satu piring, masih mengepul, siap disantap selagi kremesannya bunyi.</p>
+    </div>
+
+    <div class="cap" id="cap-menu">
+      <div class="eyebrow">Menu andalan</div>
+      <h2>Pilih paketmu.</h2>
+    </div>
+
+    <div id="stage-menu">
+      <article class="pack">
+        <div class="row"><h3>Paket Kremes Original</h3><span class="price">Rp18rb</span></div>
+        <p>Ayam kremes, nasi pulen, sambal bawang, lalapan, dan kremesan ekstra.</p>
+        <span class="tag">Paling laris</span>
+      </article>
+      <article class="pack">
+        <div class="row"><h3>Paket Kremes Komplit</h3><span class="price">Rp24rb</span></div>
+        <p>Paket original ditambah tahu, tempe, dan es teh manis.</p>
+      </article>
+      <article class="pack">
+        <div class="row"><h3>Paket Berdua</h3><span class="price">Rp42rb</span></div>
+        <p>Dua porsi komplit untuk dimakan bareng, sambal dipisah biar aman.</p>
+      </article>
+      <a class="btn solid" href="mailto:pesan@kremesia.example?subject=Pesan%20Kremesia">Pesan lewat email</a>
+    </div>
+
+    <div id="dashes" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<!--/STORY-UI-->
   </div>
 </section>
 
@@ -309,5 +353,163 @@ footer .sp{margin-left:auto}
   <span class="sp">Buka setiap hari 10.00–21.00 (contoh)</span>
 </footer>
 
+<!--ENGINE-->
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rnd(seed){ return function(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }; }
+var R = rnd(20261228);
+var NS = "http://www.w3.org/2000/svg";
+function el(name,attrs,parent){ var n=document.createElementNS(NS,name);
+  for(var k in attrs) n.setAttribute(k,attrs[k]); parent.appendChild(n); return n; }
+
+/* --- gambar detail: kremesan, butir nasi, flek sambal, remah ayam --- */
+var flakeColors=["#f3c46b","#e9a83a","#d98a2b","#f7d488","#c9741a"];
+function flakes(parent,cx,cy,rx,ry,count,size){
+  for(var i=0;i<count;i++){
+    var a=R()*Math.PI*2, d=Math.sqrt(R());
+    var x=cx+Math.cos(a)*rx*d, y=cy+Math.sin(a)*ry*d - (1-d)*ry*.55;
+    var s=size*(0.55+R()*0.9), rot=R()*360;
+    el("path",{d:"M0 "+(-s)+" L"+(s*.8)+" "+(s*.6)+" L"+(-s*.7)+" "+(s*.5)+" Z",
+      fill:flakeColors[(R()*flakeColors.length)|0],opacity:(0.75+R()*0.25).toFixed(2),
+      transform:"translate("+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+rot.toFixed(0)+")"},parent);
+  }
+}
+flakes(document.getElementById("kremesan-flakes"),438,452,205,72,150,13);
+flakes(document.getElementById("kremesan-pile"),252,676,86,26,60,10);
+var grains=document.getElementById("rice-grains");
+for(var i=0;i<90;i++){
+  var ga=R()*Math.PI, gd=Math.sqrt(R());
+  var gx=378+Math.cos(ga)*196*gd, gy=668-Math.sin(ga)*104*gd;
+  el("ellipse",{cx:gx.toFixed(1),cy:gy.toFixed(1),rx:(7+R()*5).toFixed(1),ry:"3.2",
+    transform:"rotate("+((R()*70-35)|0)+" "+gx.toFixed(1)+" "+gy.toFixed(1)+")",opacity:(0.5+R()*0.5).toFixed(2)},grains);
+}
+var flecks=document.getElementById("sambal-flecks");
+for(var j=0;j<46;j++){
+  var fa=R()*Math.PI*2, fd=Math.sqrt(R());
+  el("circle",{cx:(672+Math.cos(fa)*62*fd).toFixed(1),cy:(668+Math.sin(fa)*24*fd).toFixed(1),
+    r:(1.6+R()*2.6).toFixed(1),fill:R()>.5?"#f0856a":"#7e1d08",opacity:.85},flecks);
+}
+var crisps=document.getElementById("chicken-crisps");
+for(var c=0;c<70;c++){
+  var ca=R()*Math.PI*2, cd=0.45+Math.sqrt(R())*0.55;
+  var px=444+Math.cos(ca)*128*cd, py=552+Math.sin(ca)*112*cd;
+  el("circle",{cx:px.toFixed(1),cy:py.toFixed(1),r:(2+R()*4.5).toFixed(1),
+    fill:R()>.45?"#f0b04a":"#a85a14",opacity:(0.35+R()*0.5).toFixed(2)},crisps);
+}
+
+/* partikel rempah melayang */
+var pwrap=document.getElementById("particles");
+if(!reduced){
+  for(var p=0;p<34;p++){
+    var dot=document.createElement("i"), sz=2+R()*3.5;
+    dot.style.width=dot.style.height=sz+"px";
+    dot.style.left=(R()*100)+"%"; dot.style.top=(R()*100)+"%";
+    dot.style.animationDuration=(5+R()*7)+"s"; dot.style.animationDelay=(-R()*8)+"s";
+    dot.style.opacity=(0.14+R()*0.3).toFixed(2);
+    pwrap.appendChild(dot);
+  }
+}
+
+/* --- mesin scroll: satu nilai s menggerakkan semuanya --- */
+var story=document.getElementById("story"), scene=document.getElementById("scene");
+var layers={
+  kremesan:{n:document.getElementById("layer-kremesan"),dx:12,dy:-268},
+  chicken:{n:document.getElementById("layer-chicken"),dx:16,dy:-176},
+  sambal:{n:document.getElementById("layer-sambal"),dx:-222,dy:-132},
+  lalapan:{n:document.getElementById("layer-lalapan"),dx:-238,dy:-28},
+  rice:{n:document.getElementById("layer-rice"),dx:72,dy:44},
+  plate:{n:document.getElementById("layer-plate"),dx:0,dy:76}
+};
+var caps={
+  hero:document.getElementById("cap-hero"), layers:document.getElementById("cap-layers"),
+  close:document.getElementById("cap-close"), menu:document.getElementById("cap-menu")
+};
+var hint=document.getElementById("scroll-hint");
+var labs=[].slice.call(document.querySelectorAll(".lab"));
+var labTopsD=[23,35,57,65,75], labTopsM=[27,37,48,54,61];
+var stageMenu=document.getElementById("stage-menu");
+var pile=document.getElementById("kremesan-pile");
+var steam=document.getElementById("steam"), pour=document.getElementById("pour"), dollop=document.getElementById("dollop");
+var dashes=[].slice.call(document.querySelectorAll("#dashes i b"));
+
+function clamp(v){return v<0?0:v>1?1:v;}
+function seg(s,a,b){ var t=clamp((s-a)/(b-a)); return t*t*(3-2*t); }
+function win(s,a,b,c,d){ return seg(s,a,b)*(1-seg(s,c,d)); }
+function setCap(n,o,y){ n.style.opacity=o.toFixed(3);
+  n.style.transform="translateY("+y.toFixed(1)+"px)"; n.style.pointerEvents=o>0.6?"auto":"none"; }
+
+var goal=0, s=0, last=performance.now();
+function measure(){
+  var total=story.offsetHeight-window.innerHeight;
+  goal=total>0?clamp(window.scrollY/total):0;
+}
+function render(){
+  var spread=seg(s,0.16,0.36)*(1-seg(s,0.54,0.70));
+  var menu=seg(s,0.80,0.93);
+  var mobile=window.innerWidth<=820;
+  for(var k in layers){ var L=layers[k];
+    L.n.style.transform="translate("+(L.dx*spread).toFixed(1)+"px,"+(L.dy*spread).toFixed(1)+"px)";
+  }
+  pile.style.transform="translateY("+(228*spread).toFixed(1)+"px)";
+  var sceneX=(mobile?-7*spread:-9*spread) + (mobile?0:-17*menu);
+  var sceneY=(mobile?7*spread:0) + (mobile?-13*menu:0);
+  var sceneScale=mobile?(1+0.28*spread-0.34*menu):(1-0.16*spread-0.30*menu);
+  scene.style.transform="translate(calc(-50% + "+sceneX+"vw),calc(-50% + "+sceneY+"svh)) scale("+sceneScale.toFixed(3)+")";
+
+  var heroO=1-seg(s,0.05,0.14);
+  caps.hero.style.opacity=heroO.toFixed(3);
+  caps.hero.style.transform=(mobile?"":"translateY(-56%) ")+"translateY("+(-34*seg(s,0.05,0.14)).toFixed(1)+"px)";
+  caps.hero.style.pointerEvents=heroO>0.6?"auto":"none";
+  hint.style.opacity=(1-seg(s,0.02,0.08)).toFixed(3);
+  setCap(caps.layers,win(s,0.24,0.34,0.50,0.58),18*(1-seg(s,0.24,0.34)));
+  setCap(caps.close,win(s,0.62,0.71,0.78,0.85),22*(1-seg(s,0.62,0.71)));
+  setCap(caps.menu,seg(s,0.82,0.90),18*(1-seg(s,0.82,0.90)));
+
+  labs.forEach(function(l,i){
+    l.style.top=(mobile?labTopsM:labTopsD)[i]+"%";
+    var o=win(s,0.30+i*0.022,0.38+i*0.022,0.52,0.60);
+    l.style.opacity=o.toFixed(3);
+    l.style.transform="translateX("+((1-o)*26).toFixed(1)+"px)";
+  });
+
+  var pourT=seg(s,0.60,0.66)*(1-seg(s,0.68,0.715));
+  pour.style.opacity=(pourT*0.92).toFixed(3);
+  pour.style.transform="scaleY("+Math.max(pourT,0.001).toFixed(3)+")";
+  var doll=seg(s,0.64,0.72);
+  dollop.style.opacity=doll.toFixed(3);
+  dollop.style.transform="scale("+(0.55+0.45*doll).toFixed(3)+")";
+  steam.style.opacity=(0.6*seg(s,0.68,0.76)*(1-0.45*menu)).toFixed(3);
+
+  stageMenu.style.opacity=menu.toFixed(3);
+  stageMenu.style.transform=(mobile?"":"translateY(-50%) ")+"translateX("+((1-menu)*44).toFixed(1)+"px)";
+  stageMenu.style.pointerEvents=menu>0.6?"auto":"none";
+
+  var bounds=[0,0.16,0.54,0.80,1];
+  dashes.forEach(function(d,i){
+    d.style.transform="scaleX("+clamp((s-bounds[i])/(bounds[i+1]-bounds[i])).toFixed(3)+")";
+  });
+}
+function frame(now){
+  var dt=Math.min(now-last,80); last=now;
+  measure();
+  if(reduced){ s=goal; }
+  else{ s+=(goal-s)*(1-Math.exp(-dt/115)); if(Math.abs(goal-s)<0.0004) s=goal; }
+  render();
+  requestAnimationFrame(frame);
+}
+/* tautan uji: ?at=0.4 melompat ke posisi cerita tertentu */
+var at=new URLSearchParams(location.search).get("at");
+if(at!==null){
+  var total=story.offsetHeight-window.innerHeight;
+  window.scrollTo(0,clamp(parseFloat(at)||0)*total);
+  measure(); s=goal;
+}
+render();
+requestAnimationFrame(frame);
+})();
+</script>
+<!--/ENGINE-->
 </body>
 </html>
